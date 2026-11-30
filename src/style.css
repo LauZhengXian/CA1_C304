@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f5ef; color: #1d352c; font: 16px/1.5 'Segoe UI', sans-serif }
+header, nav, main { padding: 1rem max(5vw, calc((100vw - 1080px)/2)) }
+header { background: #193f35; color: white; display: flex; align-items: baseline; gap: 1rem }
+header strong { font-size: 1.6rem }
+nav, .actions, .filters { display: flex; flex-wrap: wrap; gap: .7rem }
+nav { background: white; border-bottom: 1px solid #ccd7ce }
+button, select, input, textarea { font: inherit; border-radius: .4rem; padding: .5rem .75rem }
+button { cursor: pointer; border: 1px solid #285444; background: #285444; color: white }
+nav button, .secondary { background: white; color: #285444 }
+nav button[aria-current] { background: #285444; color: white }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 1rem }
+h2 { font-size: 1.22rem; line-height: 1.3; margin: .5rem 0 }
+label { display: grid; gap: .25rem; font-weight: 600 }
+select, input, textarea { background: white; color: inherit; border: 1px solid #83968b; width: 100% }
+textarea { min-height: 5rem }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); margin-top: 1.25rem }
+article, form { background: white; padding: 1.25rem; border: 1px solid #cbd7ce; border-radius: .75rem }
+form { display: grid; gap: 1rem; max-width: 34rem }
+.badge { background: #e2efe5; border-radius: 1rem; padding: .2rem .55rem; font-size: .85rem }
+.message:empty, .error:empty { display: none }
+.message { padding: .6rem; background: #deeddf }
+.error { color: #a22d27 }

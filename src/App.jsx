@@ -1,122 +1,43 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React, { useState } from 'react'
+import { sampleItems } from './data'
+import Board from './pages/Board'
+import LogItem from './pages/LogItem'
+import Checklist from './pages/Checklist'
 
-function App() {
-  const [count, setCount] = useState(0)
+const pages = ['Rooms board', 'Log item', 'Handover checklist']
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+export default function App() {
+  const [page, setPage] = useState('Rooms board')
+  const [items, setItems] = useState(sampleItems)
+  const [message, setMessage] = useState('')
 
-      <div className="ticks"></div>
+  function navigate(nextPage) {
+    setMessage('')
+    setPage(nextPage)
+  }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  function addItem(fields) {
+    const item = { ...fields, id: crypto.randomUUID(), projectId: 'flat-001', status: 'Open' }
+    setItems(previous => [item, ...previous])
+    setPage('Rooms board')
+    setMessage('Added “' + item.title + '” to the board.')
+  }
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  function updateStatus(id, status) {
+    setItems(previous => previous.map(item => item.id === id ? { ...item, status } : item))
+    setMessage('Item updated to ' + status + '.')
+  }
+
+  return <>
+    <header><strong>RenoPunch</strong><span>HDB flat handover</span></header>
+    <nav aria-label="Main navigation">{pages.map(name =>
+      <button key={name} aria-current={name === page ? 'page' : undefined} onClick={() => navigate(name)}>{name}</button>
+    )}</nav>
+    <main>
+      <p role="status" className="message">{message}</p>
+      {page === 'Rooms board' && <Board items={items} updateStatus={updateStatus} />}
+      {page === 'Log item' && <LogItem addItem={addItem} />}
+      {page === 'Handover checklist' && <Checklist items={items} updateStatus={updateStatus} />}
+    </main>
+  </>
 }
-
-export default App
