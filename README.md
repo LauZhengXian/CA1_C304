@@ -1,8 +1,8 @@
-# RenoPunch – Renovation Handover Checklist
+# RenoTracker – Renovation Handover Checklist
 
 C304 Cloud App Development · CA1 Frontend Solution Proposal and Prototype
 
-RenoPunch is a React web app that helps an interior designer track renovation work room by room, share progress with contractors, and walk through the finished work with the homeowner before handover.
+RenoTracker is a React web app that helps an interior designer track renovation work room by room, share progress with contractors, and walk through the finished work with the homeowner before handover.
 
 ---
 
@@ -195,9 +195,9 @@ Mock data is in `src/data.js`. Each item looks like this:
 
 | Student | Student ID | Page / component / feature owned | Key files |
 | --- | --- | --- | --- |
-| _Name 1_ | _ID_ | _e.g. Rooms board with filters_ | `pages/Board.js`, `components/ItemCard.js` |
-| _Name 2_ | _ID_ | _e.g. Log item form and validation_ | `pages/LogItem.js` |
-| _Name 3_ | _ID_ | _e.g. Handover checklist, navigation and styling_ | `pages/Checklist.js`, `components/NavBar.js`, `style.css` |
+|Zheng Xian |25048679 | _e.g. Rooms board with filters_ | `pages/Board.js`, `components/ItemCard.js` |
+| Hongyue| 25043802| _e.g. Log item form and validation_ | `pages/LogItem.js` |
+| Au Yong Xian | 25048683 | _e.g. Handover checklist, navigation and styling_ | `pages/Checklist.js`, `components/NavBar.js`, `style.css`, `EditItemForm.js` |
 
 ### Individual contribution evidence
 
@@ -212,17 +212,21 @@ For each student:
 
 ## 9. GitHub
 
-- Repository: _add link here_ (lecturer added as collaborator)
-- Commit distribution: _add a screenshot of GitHub Insights → Contributors_
+- Repository: https://github.com/LauZhengXian/CA1_C304 (lecturer added as collaborator)
 
 ---
 
 ## 10. Screenshots
 
 _Add screenshots of the Rooms board, Log item and Handover checklist pages._
+Room board Page:
+![alt text](image.png)
 
+Log item Page: 
+![alt text](image-1.png)
+
+Handover checklist Page:
+![alt text](image-2.png)
 ---
 
-## 11. AI use acknowledgement
 
-_Describe any major AI help used for design, code or documentation, following RP's AI-use guidelines. For example: "We used Claude to simplify our component code to match our class style, restyle the CSS and draft this README. We reviewed and tested all changes and can explain the code."_
