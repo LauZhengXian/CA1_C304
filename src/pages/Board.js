@@ -4,36 +4,24 @@ import ItemCard from '../components/ItemCard';
 import EditItemForm from '../components/EditItemForm';
 
 export default function Board({ items, onUpdateStatus, onDeleteItem, onEditItem }) {
-  // Filters, search and sort. An empty string means "show all".
   const [room, setRoom] = useState('');
   const [status, setStatus] = useState('');
   const [search, setSearch] = useState('');
-  const [sortBy, setSortBy] = useState('date');
-
-  // The id of the card being edited. null means no card is being edited.
   const [editingId, setEditingId] = useState(null);
 
-  // Derived value: worked out from props and state, so it does not need its own useState.
-  const visibleItems = items.filter((item) => {
-    const roomMatches = room === '' || item.room === room;
-    const statusMatches = status === '' || item.status === status;
-    const titleMatches = item.title.toLowerCase().includes(search.trim().toLowerCase());
-    return roomMatches && statusMatches && titleMatches;
-  });
+  const searchText = search.trim().toLowerCase();
 
-  // sort() changes the array it is called on, so we sort a copy made with the spread syntax.
-  const sortedItems = [...visibleItems].sort((a, b) => {
-    if (sortBy === 'room') {
-      return a.room.localeCompare(b.room);
-    }
-    if (sortBy === 'status') {
-      return statuses.indexOf(a.status) - statuses.indexOf(b.status);
-    }
-    // 'date': newest first
-    return b.dateLogged.localeCompare(a.dateLogged);
-  });
+  // Keep matching items, then show the newest ones first.
+  const visibleItems = items
+    .filter((item) => {
+      const roomMatches = room === '' || item.room === room;
+      const statusMatches = status === '' || item.status === status;
+      const titleMatches = item.title.toLowerCase().includes(searchText);
 
-  // Contractors can move an item to any status except "Verified".
+      return roomMatches && statusMatches && titleMatches;
+    })
+    .sort((a, b) => b.dateLogged.localeCompare(a.dateLogged));
+
   const contractorStatuses = statuses.filter((s) => s !== 'Verified');
 
   function handleClearFilters() {
@@ -80,18 +68,9 @@ export default function Board({ items, onUpdateStatus, onDeleteItem, onEditItem 
             ))}
           </select>
         </label>
-
-        <label>
-          Sort by
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-            <option value="date">Date logged (newest)</option>
-            <option value="room">Room</option>
-            <option value="status">Status</option>
-          </select>
-        </label>
       </div>
 
-      {sortedItems.length === 0 && (
+      {visibleItems.length === 0 && (
         <p className="empty">
           No items match these filters.{' '}
           <button className="secondary" onClick={handleClearFilters}>
@@ -101,10 +80,12 @@ export default function Board({ items, onUpdateStatus, onDeleteItem, onEditItem 
       )}
 
       <div className="cards">
-        {sortedItems.map((item) => (
+        {visibleItems.map((item) => (
           <ItemCard key={item.id} item={item}>
             {item.status === 'Ready to check' && (
-              <p className="note">Awaiting site visit with designer and homeowner</p>
+              <p className="note">
+                Awaiting site visit with designer and homeowner
+              </p>
             )}
 
             {item.status !== 'Ready to check' && item.status !== 'Verified' && (
@@ -122,13 +103,23 @@ export default function Board({ items, onUpdateStatus, onDeleteItem, onEditItem 
             )}
 
             {editingId === item.id ? (
-              <EditItemForm item={item} onSave={handleSave} onCancel={() => setEditingId(null)} />
+              <EditItemForm
+                item={item}
+                onSave={handleSave}
+                onCancel={() => setEditingId(null)}
+              />
             ) : (
               <div className="actions">
-                <button className="secondary" onClick={() => setEditingId(item.id)}>
+                <button
+                  className="secondary"
+                  onClick={() => setEditingId(item.id)}
+                >
                   Edit
                 </button>
-                <button className="secondary danger" onClick={() => onDeleteItem(item.id)}>
+                <button
+                  className="secondary danger"
+                  onClick={() => onDeleteItem(item.id)}
+                >
                   Delete
                 </button>
               </div>
