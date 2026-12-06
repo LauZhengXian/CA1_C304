@@ -1,5 +1,3 @@
-// Mock data for CA1. In CA2 these will come from the backend API.
-
 export const rooms = ['Kitchen', 'Bathroom', 'Bedroom', 'Living room'];
 
 export const statuses = ['Open', 'Scheduled', 'On hold', 'Ready to check', 'Verified'];
